@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
 import {
   Jost_300Light,
@@ -10,9 +10,6 @@ import {
   Jost_600SemiBold,
 } from '@expo-google-fonts/jost';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 
 const UPCOMING = [
   { name: 'Peperomia', time: '07:30' },
@@ -40,7 +37,7 @@ export default function MeusRemediosScreen() {
   }
 
   return (
-    <ThemedView style={[styles.root, styles.background]}>
+    <View style={[styles.root, styles.background]}>
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -53,8 +50,8 @@ export default function MeusRemediosScreen() {
           ]}>
           <View style={styles.headerRow}>
             <View>
-              <ThemedText style={styles.titleLight}>Meus</ThemedText>
-              <ThemedText style={styles.titleStrong}>Remedios</ThemedText>
+              <Text style={styles.titleLight}>Meus</Text>
+              <Text style={styles.titleStrong}>Remedios</Text>
             </View>
             <View style={styles.avatar}>
               <View style={styles.avatarBackground} />
@@ -67,7 +64,7 @@ export default function MeusRemediosScreen() {
             </View>
           </View>
 
-          <ThemedText style={styles.sectionTitle}>Próximos medicametos</ThemedText>
+          <Text style={styles.sectionTitle}>Próximos medicametos</Text>
 
           <View style={styles.list}>
             {UPCOMING.map((item, index) => (
@@ -82,10 +79,10 @@ export default function MeusRemediosScreen() {
                   end={CARD_GRADIENT.end}
                   style={StyleSheet.absoluteFill}
                 />
-                <ThemedText style={styles.cardName}>{item.name}</ThemedText>
+                <Text style={styles.cardName}>{item.name}</Text>
                 <View style={styles.cardTime}>
-                  <ThemedText style={styles.cardTimeLabel}>Tomar às</ThemedText>
-                  <ThemedText style={styles.cardTimeValue}>{item.time}</ThemedText>
+                  <Text style={styles.cardTimeLabel}>Tomar às</Text>
+                  <Text style={styles.cardTimeValue}>{item.time}</Text>
                 </View>
               </Pressable>
             ))}
@@ -102,7 +99,7 @@ export default function MeusRemediosScreen() {
               style={styles.menuIcon}
               accessibilityLabel=""
             />
-            <ThemedText style={styles.menuLabelActive}>Meus remedios</ThemedText>
+            <Text style={styles.menuLabelActive}>Meus remedios</Text>
           </Pressable>
 
           <Pressable
@@ -115,11 +112,11 @@ export default function MeusRemediosScreen() {
               style={styles.menuIcon}
               accessibilityLabel=""
             />
-            <ThemedText style={styles.menuLabelInactive}>Novo remedio</ThemedText>
+            <Text style={styles.menuLabelInactive}>Novo remedio</Text>
           </Pressable>
         </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 

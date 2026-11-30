@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
 import {
   Jost_300Light,
@@ -11,9 +11,6 @@ import {
   Jost_600SemiBold,
 } from '@expo-google-fonts/jost';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 
 const DAYS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
 
@@ -45,7 +42,7 @@ export default function EscolhaPlantaScreen() {
   }
 
   return (
-    <ThemedView style={[styles.root, styles.background]}>
+    <View style={[styles.root, styles.background]}>
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -58,8 +55,8 @@ export default function EscolhaPlantaScreen() {
           ]}>
           <View style={styles.headerRow}>
             <View>
-              <ThemedText style={styles.greeting}>Olá,</ThemedText>
-              <ThemedText style={styles.userName}>Thiago</ThemedText>
+              <Text style={styles.greeting}>Olá,</Text>
+              <Text style={styles.userName}>Thiago</Text>
             </View>
             <View style={styles.avatar}>
               <View style={styles.avatarBackground} />
@@ -73,10 +70,10 @@ export default function EscolhaPlantaScreen() {
           </View>
 
           <View style={styles.question}>
-            <ThemedText style={styles.questionStrong}>{'Em qual dia da semana '}</ThemedText>
-            <ThemedText style={styles.questionText}>
+            <Text style={styles.questionStrong}>{'Em qual dia da semana '}</Text>
+            <Text style={styles.questionText}>
               você quer colocar seu medicamentos?
-            </ThemedText>
+            </Text>
           </View>
 
           <ScrollView
@@ -103,10 +100,10 @@ export default function EscolhaPlantaScreen() {
                       style={styles.chip}
                     />
                   )}
-                  <ThemedText
+                  <Text
                     style={[styles.chipLabel, selected ? styles.chipLabelSelected : null]}>
                     {day}
-                  </ThemedText>
+                  </Text>
                 </Pressable>
               );
             })}
@@ -124,7 +121,7 @@ export default function EscolhaPlantaScreen() {
                   start={CARD_GRADIENT.start}
                   end={CARD_GRADIENT.end}
                   style={styles.card}>
-                  <ThemedText style={styles.cardLabel}>{plant}</ThemedText>
+                  <Text style={styles.cardLabel}>{plant}</Text>
                 </LinearGradient>
               </Pressable>
             ))}
@@ -142,7 +139,7 @@ export default function EscolhaPlantaScreen() {
               style={styles.menuIcon}
               accessibilityLabel=""
             />
-            <ThemedText style={styles.menuLabelInactive}>Meus remedios</ThemedText>
+            <Text style={styles.menuLabelInactive}>Meus remedios</Text>
           </Pressable>
 
           <Pressable
@@ -154,11 +151,11 @@ export default function EscolhaPlantaScreen() {
               style={styles.menuIcon}
               accessibilityLabel=""
             />
-            <ThemedText style={styles.menuLabelActive}>Novo remedio</ThemedText>
+            <Text style={styles.menuLabelActive}>Novo remedio</Text>
           </Pressable>
         </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 

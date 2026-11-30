@@ -1,13 +1,10 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
 import { Jost_400Regular, Jost_600SemiBold } from '@expo-google-fonts/jost';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Path, Svg } from 'react-native-svg';
-
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 
 const HEADING_LINES = ['Gerencie', 'seus medicamentos de', 'forma fácil'];
 const BODY_LINES = [
@@ -27,7 +24,7 @@ export default function HomeScreen() {
   }
 
   return (
-    <ThemedView style={[styles.container, styles.background]}>
+    <View style={[styles.container, styles.background]}>
       <SafeAreaView style={styles.safeArea}>
         <View
           style={[
@@ -39,9 +36,9 @@ export default function HomeScreen() {
           ]}>
           <View style={styles.headingContainer}>
             {HEADING_LINES.map((line) => (
-              <ThemedText key={line} style={styles.heading}>
+              <Text key={line} style={styles.heading}>
                 {line}
-              </ThemedText>
+              </Text>
             ))}
           </View>
 
@@ -49,9 +46,9 @@ export default function HomeScreen() {
 
           <View style={styles.bodyContainer}>
             {BODY_LINES.map((line) => (
-              <ThemedText key={line} style={styles.body}>
+              <Text key={line} style={styles.body}>
                 {line}
-              </ThemedText>
+              </Text>
             ))}
           </View>
 
@@ -73,7 +70,7 @@ export default function HomeScreen() {
           </Pressable>
         </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 

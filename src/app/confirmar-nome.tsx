@@ -1,13 +1,10 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
 import { Jost_400Regular, Jost_500Medium, Jost_600SemiBold } from '@expo-google-fonts/jost';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 
 export default function ConfirmarNomeScreen() {
   const [fontsLoaded] = useFonts({
@@ -25,7 +22,7 @@ export default function ConfirmarNomeScreen() {
   const canConfirm = name.trim().length > 0;
 
   return (
-    <ThemedView style={[styles.container, styles.background]}>
+    <View style={[styles.container, styles.background]}>
       <SafeAreaView style={styles.safeArea}>
         <View style={[styles.content, { paddingTop: Math.max(126 - insets.top, 0) }]}>
           <Image
@@ -34,7 +31,7 @@ export default function ConfirmarNomeScreen() {
             accessibilityLabel="Sorriso"
           />
 
-          <ThemedText style={styles.heading}>{'Como podemos\nchamar você?'}</ThemedText>
+          <Text style={styles.heading}>{'Como podemos\nchamar você?'}</Text>
 
           <TextInput
             value={name}
@@ -56,11 +53,11 @@ export default function ConfirmarNomeScreen() {
               !canConfirm && styles.buttonDisabled,
               pressed && styles.buttonPressed,
             ]}>
-            <ThemedText style={styles.buttonLabel}>Confirmar</ThemedText>
+            <Text style={styles.buttonLabel}>Confirmar</Text>
           </Pressable>
         </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 

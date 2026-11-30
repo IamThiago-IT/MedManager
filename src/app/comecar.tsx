@@ -1,12 +1,9 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
 import { Jost_400Regular, Jost_500Medium, Jost_600SemiBold } from '@expo-google-fonts/jost';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 
 const BODY_TEXT =
   'Agora vamos começar a cuidar dos seus medicamentos com muito cuidado.';
@@ -24,7 +21,7 @@ export default function ComecarScreen() {
   }
 
   return (
-    <ThemedView style={[styles.container, styles.background]}>
+    <View style={[styles.container, styles.background]}>
       <SafeAreaView style={styles.safeArea}>
         <View style={[styles.content, { paddingTop: Math.max(230 - insets.top, 0) }]}>
           <Image
@@ -33,20 +30,20 @@ export default function ComecarScreen() {
             accessibilityLabel="Emoji comemorando"
           />
 
-          <ThemedText style={styles.heading}>Prontinho</ThemedText>
+          <Text style={styles.heading}>Prontinho</Text>
 
-          <ThemedText style={styles.body}>{BODY_TEXT}</ThemedText>
+          <Text style={styles.body}>{BODY_TEXT}</Text>
 
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Começar"
             onPress={() => router.push('/escolha-planta')}
             style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
-            <ThemedText style={styles.buttonLabel}>Começar</ThemedText>
+            <Text style={styles.buttonLabel}>Começar</Text>
           </Pressable>
         </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
