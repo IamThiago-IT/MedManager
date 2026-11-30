@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { List, PlusCircle } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -134,11 +135,7 @@ export default function EscolhaPlantaScreen() {
             accessibilityLabel="Meus remedios"
             onPress={() => router.push('/meus-remedios')}
             style={({ pressed }) => [styles.menuItem, { left: 43, top: 24 }, pressed && styles.menuItemPressed]}>
-            <Image
-              source={require('@/assets/images/list.svg')}
-              style={styles.menuIcon}
-              accessibilityLabel=""
-            />
+            <List size={20} color="#AAB2AD" strokeWidth={1.5} />
             <Text style={styles.menuLabelInactive}>Meus remedios</Text>
           </Pressable>
 
@@ -146,11 +143,7 @@ export default function EscolhaPlantaScreen() {
             accessibilityRole="button"
             accessibilityLabel="Novo remedio"
             style={({ pressed }) => [styles.menuItem, { left: 221, top: 24 }, pressed && styles.menuItemPressed]}>
-            <Image
-              source={require('@/assets/images/plus-circle.svg')}
-              style={styles.menuIcon}
-              accessibilityLabel=""
-            />
+            <PlusCircle size={20} color="#328FB7" strokeWidth={1.5} />
             <Text style={styles.menuLabelActive}>Novo remedio</Text>
           </Pressable>
         </View>

@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { List, PlusCircle, Trash2 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
@@ -64,11 +65,7 @@ export default function DeletarScreen() {
               const isDeleting = index === 1;
               return isDeleting ? (
                 <View key={`${item.name}-${index}`} style={styles.cardDeleting}>
-                  <Image
-                    source={require('@/assets/images/trash.svg')}
-                    style={styles.trashIcon}
-                    accessibilityLabel="Excluir"
-                  />
+                  <Trash2 size={24} color="#FFFFFF" strokeWidth={2} />
                 </View>
               ) : (
                 <Pressable
@@ -126,11 +123,7 @@ export default function DeletarScreen() {
             accessibilityRole="button"
             accessibilityLabel="Nova planta"
             style={({ pressed }) => [styles.menuItem, { left: 43, top: 24 }, pressed && styles.menuItemPressed]}>
-            <Image
-              source={require('@/assets/images/plus-circle.svg')}
-              style={styles.menuIcon}
-              accessibilityLabel=""
-            />
+            <PlusCircle size={20} color="#AAB2AD" strokeWidth={1.5} />
             <Text style={styles.menuLabelInactive}>Nova planta</Text>
           </Pressable>
 
@@ -138,11 +131,7 @@ export default function DeletarScreen() {
             accessibilityRole="button"
             accessibilityLabel="Minhas plantinhas"
             style={({ pressed }) => [styles.menuItem, { left: 183, top: 24 }, pressed && styles.menuItemPressed]}>
-            <Image
-              source={require('@/assets/images/list.svg')}
-              style={styles.menuIcon}
-              accessibilityLabel=""
-            />
+            <List size={20} color="#328FB7" strokeWidth={1.5} />
             <Text style={styles.menuLabelActive}>Minhas plantinhas</Text>
           </Pressable>
         </View>

@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { List, PlusCircle, Trash2 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -79,11 +80,7 @@ export default function MeusRemediosScreen() {
                     accessibilityLabel={`Deletar ${item.name}`}
                     onPress={() => router.push('/deletar')}
                     style={({ pressed }) => [styles.deleteAction, pressed && styles.cardPressed]}>
-                    <Image
-                      source={require('@/assets/images/trash.svg')}
-                      style={styles.deleteIcon}
-                      accessibilityLabel=""
-                    />
+                    <Trash2 size={24} color="#FFFFFF" strokeWidth={2} />
                   </Pressable>
                 )}>
                 <Pressable
@@ -112,11 +109,7 @@ export default function MeusRemediosScreen() {
             accessibilityRole="button"
             accessibilityLabel="Meus remedios"
             style={({ pressed }) => [styles.menuItem, { left: 43, top: 24 }, pressed && styles.menuItemPressed]}>
-            <Image
-              source={require('@/assets/images/list-active.svg')}
-              style={styles.menuIcon}
-              accessibilityLabel=""
-            />
+            <List size={20} color="#328FB7" strokeWidth={1.5} />
             <Text style={styles.menuLabelActive}>Meus remedios</Text>
           </Pressable>
 
@@ -125,11 +118,7 @@ export default function MeusRemediosScreen() {
             accessibilityLabel="Novo remedio"
             onPress={() => router.push('/escolha-planta')}
             style={({ pressed }) => [styles.menuItem, { left: 225, top: 24 }, pressed && styles.menuItemPressed]}>
-            <Image
-              source={require('@/assets/images/plus-inactive.svg')}
-              style={styles.menuIcon}
-              accessibilityLabel=""
-            />
+            <PlusCircle size={20} color="#AAB2AD" strokeWidth={1.5} />
             <Text style={styles.menuLabelInactive}>Novo remedio</Text>
           </Pressable>
         </View>
