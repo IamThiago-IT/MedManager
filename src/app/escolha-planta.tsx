@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
-import { List, PlusCircle } from 'lucide-react-native';
+import List from 'lucide-react-native/dist/cjs/icons/list';
+import PlusCircle from 'lucide-react-native/dist/cjs/icons/plus-circle';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
