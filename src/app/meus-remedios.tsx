@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Swipeable } from 'react-native-gesture-handler';
 import { useFonts } from '@expo-google-fonts/jost/useFonts';
 import {
   Jost_300Light,
@@ -68,23 +69,38 @@ export default function MeusRemediosScreen() {
 
           <View style={styles.list}>
             {UPCOMING.map((item, index) => (
-              <Pressable
+              <Swipeable
                 key={`${item.name}-${index}`}
-                accessibilityRole="button"
-                accessibilityLabel={`${item.name}, tomar às ${item.time}`}
-                style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}>
-                <LinearGradient
-                  colors={['#F5FAF7', '#F0F0F0']}
-                  start={CARD_GRADIENT.start}
-                  end={CARD_GRADIENT.end}
-                  style={StyleSheet.absoluteFill}
-                />
-                <Text style={styles.cardName}>{item.name}</Text>
-                <View style={styles.cardTime}>
-                  <Text style={styles.cardTimeLabel}>Tomar às</Text>
-                  <Text style={styles.cardTimeValue}>{item.time}</Text>
-                </View>
-              </Pressable>
+                renderRightActions={() => (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Deletar ${item.name}`}
+                    onPress={() => router.push('/deletar')}
+                    style={({ pressed }) => [styles.deleteAction, pressed && styles.cardPressed]}>
+                    <Image
+                      source={require('@/assets/images/trash.svg')}
+                      style={styles.deleteIcon}
+                      accessibilityLabel=""
+                    />
+                  </Pressable>
+                )}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${item.name}, tomar às ${item.time}`}
+                  style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}>
+                  <LinearGradient
+                    colors={['#F5FAF7', '#F0F0F0']}
+                    start={CARD_GRADIENT.start}
+                    end={CARD_GRADIENT.end}
+                    style={StyleSheet.absoluteFill}
+                  />
+                  <Text style={styles.cardName}>{item.name}</Text>
+                  <View style={styles.cardTime}>
+                    <Text style={styles.cardTimeLabel}>Tomar às</Text>
+                    <Text style={styles.cardTimeValue}>{item.time}</Text>
+                  </View>
+                </Pressable>
+              </Swipeable>
             ))}
           </View>
         </ScrollView>
@@ -245,6 +261,19 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
     color: '#5C6660',
     textAlign: 'right',
+  },
+  deleteAction: {
+    width: 80,
+    height: 80,
+    backgroundColor: '#E83F5B',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopRightRadius: 20,
+    borderBottomRightRadius: 20,
+  },
+  deleteIcon: {
+    width: 24,
+    height: 24,
   },
 
   // Bottom menu (y=724, h=88, shadow 0 4 50 rgba(0,0,0,0.1))
