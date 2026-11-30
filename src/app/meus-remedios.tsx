@@ -71,6 +71,8 @@ export default function MeusRemediosScreen() {
             {UPCOMING.map((item, index) => (
               <Swipeable
                 key={`${item.name}-${index}`}
+                friction={2}
+                rightThreshold={40}
                 renderRightActions={() => (
                   <Pressable
                     accessibilityRole="button"
