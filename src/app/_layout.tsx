@@ -22,6 +22,7 @@ export default function RootLayout() {
       <Stack.Screen name="escolha-planta" />
       <Stack.Screen name="meus-remedios" />
       <Stack.Screen name="meus-remedios-deletar" />
+      <Stack.Screen name="deletar" />
     </Stack>
   );
 }

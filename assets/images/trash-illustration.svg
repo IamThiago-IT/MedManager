@@ -1,0 +1,19 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="240" height="240" fill="#DCDCE6"/>
+<g id="Deletar">
+<rect x="-256" y="-554" width="750" height="1624" rx="30" fill="white"/>
+<g id="Card">
+<g id="Grupo">
+<g id="Group 10">
+<rect id="Rectangle 22" width="240" height="240" rx="40" fill="url(#paint0_linear_0_1)"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="0" y1="0" x2="289.679" y2="123.007" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5FAF7"/>
+<stop offset="1" stop-color="#F0F0F0"/>
+</linearGradient>
+</defs>
+</svg>
